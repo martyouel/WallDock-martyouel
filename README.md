@@ -1,15 +1,15 @@
-# WallDock — fork personnel
+# WallDock — Personal Fork
 
-Ce dépôt est un fork de [WallDock](https://github.com/psycho1807/WallDock), créé par psycho1807.
+This repository is a fork of [WallDock](https://github.com/psycho1807/WallDock), created by psycho1807.
 
-## À propos de ce fork
+## About This Fork
 
-Ce fork a été créé pour ajuster quelques fonctionnalités de WallDock à mes besoins personnels.
+This fork was created to make a few adjustments to WallDock's features for my personal needs.
 
-## Projet original
+## Original Project
 
-Pour découvrir le projet, son installation et ses fonctionnalités, consultez le [README original de psycho1807](https://github.com/psycho1807/WallDock/blob/main/README.md).
+For details about the project, installation, and features, see [psycho1807's original README](https://github.com/psycho1807/WallDock/blob/main/README.md).
 
-## Licence
+## License
 
-WallDock est distribué sous licence [GPL-3.0](LICENSE).
+WallDock is distributed under the [GPL-3.0 license](LICENSE).
