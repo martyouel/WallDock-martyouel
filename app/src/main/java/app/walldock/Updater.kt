@@ -20,8 +20,8 @@ import java.util.concurrent.Executors
  */
 object Updater {
 
-    private const val LATEST_RELEASE = "https://api.github.com/repos/psycho1807/WallDock/releases/latest"
-    const val ACTION_INSTALL_STATUS = "app.walldock.INSTALL_STATUS"
+    private const val LATEST_RELEASE = "https://api.github.com/repos/martyouel/WallDock-martyouel/releases/latest"
+    const val ACTION_INSTALL_STATUS = "app.walldock.martyouel.INSTALL_STATUS"
 
     private val executor = Executors.newSingleThreadExecutor { Thread(it, "walldock-updater") }
     private val main = Handler(Looper.getMainLooper())

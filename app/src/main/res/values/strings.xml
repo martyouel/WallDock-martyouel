@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">WallDock</string>
+    <string name="app_name">WallDock-martyouel</string>
     <string name="accessibility_label">WallDock – activity detection</string>
     <string name="accessibility_description">Lets WallDock know whether someone is still using the app opened from the dock, so it only goes back to the dashboard after real inactivity. WallDock does not read any content and sends nothing.</string>
     <string name="settings_title">WallDock — settings</string>
@@ -293,7 +293,7 @@
     <string name="sendspin_waiting">Waiting for Music Assistant…</string>
     <string name="sendspin_connected">Connected to Music Assistant</string>
     <string name="sendspin_playing">Playing music</string>
-    <string name="sendspin_error">Port 8928 is already in use</string>
+    <string name="sendspin_error">Port 8929 is already in use</string>
     <string name="entity_last_crash">Last error</string>
     <string name="no_crash">none</string>
 </resources>

@@ -521,8 +521,8 @@ class ApiService : Service(), EsphomeServer.Handler {
         startInForeground()
 
         val mac = pseudoMac()
-        deviceName = "walldock-" + mac.replace(":", "").takeLast(6).lowercase()
-        friendlyName = "WallDock " + Build.MODEL
+        deviceName = "walldock-martyouel-" + mac.replace(":", "").takeLast(6).lowercase()
+        friendlyName = "WallDock-martyouel " + Build.MODEL
 
         val info = EsphomeServer.DeviceInfo()
         info.name = deviceName
@@ -534,7 +534,7 @@ class ApiService : Service(), EsphomeServer.Handler {
         info.voiceFeatures = Jarvis.FEATURES
 
         refreshOpenTargets()
-        val srv = EsphomeServer(info, entities, services, this, EsphomeServer.DEFAULT_PORT)
+        val srv = EsphomeServer(info, entities, services, this, FORK_API_PORT)
         server = srv
         // Chiffrement de l'API (Noise) : HA crée et envoie la clé tout seul, elle est gardée ici
         srv.setKeyStore(object : EsphomeServer.KeyStore {
@@ -601,7 +601,7 @@ class ApiService : Service(), EsphomeServer.Handler {
                 srv.start()
                 main.post { registerMdns(mac) }
             } catch (e: Exception) {
-                AppState.apiError = tr(R.string.port_in_use, EsphomeServer.DEFAULT_PORT)
+                AppState.apiError = tr(R.string.port_in_use, FORK_API_PORT)
             }
         }.start()
 
@@ -1248,7 +1248,7 @@ class ApiService : Service(), EsphomeServer.Handler {
         val service = NsdServiceInfo()
         service.serviceName = deviceName
         service.serviceType = "_esphomelib._tcp"
-        service.port = EsphomeServer.DEFAULT_PORT
+        service.port = FORK_API_PORT
         service.setAttribute("mac", mac.replace(":", "").lowercase())
         service.setAttribute("version", "2025.10.0")
         service.setAttribute("friendly_name", friendlyName)
@@ -1308,7 +1308,7 @@ class ApiService : Service(), EsphomeServer.Handler {
     @SuppressLint("HardwareIds")
     private fun pseudoMac(): String {
         val androidId = Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID) ?: "walldock"
-        val digest = MessageDigest.getInstance("SHA-256").digest(("walldock:$androidId").toByteArray())
+        val digest = MessageDigest.getInstance("SHA-256").digest(("walldock-martyouel:$androidId").toByteArray())
         val bytes = digest.copyOf(6)
         bytes[0] = ((bytes[0].toInt() and 0xFC) or 0x02).toByte() // adresse locale, unicast
         return bytes.joinToString(":") { "%02X".format(it.toInt() and 0xFF) }
@@ -1320,7 +1320,7 @@ class ApiService : Service(), EsphomeServer.Handler {
         )
         val notification = Notification.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_walldock)
-            .setContentTitle("WallDock")
+            .setContentTitle("WallDock-martyouel")
             .setContentText(tr(R.string.notif_available))
             .setOngoing(true)
             .build()
@@ -1354,6 +1354,7 @@ class ApiService : Service(), EsphomeServer.Handler {
 
     companion object {
         val DASHBOARD_OPTION: String get() = tr(R.string.dashboard)
+        private const val FORK_API_PORT = 6054
         private const val CHANNEL_ID = "walldock_api"
         private const val NOTIFICATION_ID = 2
         private const val UPDATE_INTERVAL_MS = 12 * 60 * 60 * 1000L

@@ -8,7 +8,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "app.walldock"
+        applicationId = "app.walldock.martyouel"
         minSdk = 26
         targetSdk = 36
         versionCode = 36

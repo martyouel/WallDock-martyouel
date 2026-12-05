@@ -49,7 +49,7 @@ class Prefs(context: Context) {
 
     /** Installer automatiquement les nouvelles versions publiées sur GitHub. */
     var autoUpdate: Boolean
-        get() = sp.getBoolean(KEY_AUTO_UPDATE, true)
+        get() = sp.getBoolean(KEY_AUTO_UPDATE, false)
         set(value) = sp.edit().putBoolean(KEY_AUTO_UPDATE, value).apply()
 
     /** Display label, independent from the wake-word recognition model. */

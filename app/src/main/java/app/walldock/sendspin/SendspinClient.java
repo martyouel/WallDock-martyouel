@@ -29,7 +29,7 @@ import java.util.Map;
  */
 public final class SendspinClient {
 
-    public static final int PORT = 8928;
+    public static final int PORT = 8929;
     public static final String PATH = "/sendspin";
     private static final String SUITE = "25519_AESGCM_SHA256";
     private static final byte[] SENTINEL_PSK = NoiseKK.sha256("sendspin-sentinel-psk-v1".getBytes(StandardCharsets.UTF_8));
