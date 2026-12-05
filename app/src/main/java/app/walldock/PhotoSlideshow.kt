@@ -81,8 +81,9 @@ class PhotoSlideshow(private val context: Context, private val container: FrameL
     private fun build() {
         val layer = FrameLayout(context)
         layer.setBackgroundColor(Color.BLACK)
-        back = ImageView(context).also { it.scaleType = ImageView.ScaleType.CENTER_CROP; it.alpha = 0f }
-        front = ImageView(context).also { it.scaleType = ImageView.ScaleType.CENTER_CROP }
+        val scaleType = if (prefs.photoFitScreen) ImageView.ScaleType.FIT_CENTER else ImageView.ScaleType.CENTER_CROP
+        back = ImageView(context).also { it.scaleType = scaleType; it.alpha = 0f }
+        front = ImageView(context).also { it.scaleType = scaleType }
         layer.addView(back, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         layer.addView(front, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         val clock = TextClock(context)

@@ -43,6 +43,7 @@ class SettingsActivity : Activity() {
     private lateinit var immichKeyField: EditText
     private lateinit var immichAlbumField: EditText
     private lateinit var photoSecondsField: EditText
+    private lateinit var photoScaleGroup: RadioGroup
     private lateinit var photoFolderText: TextView
     private lateinit var zoomField: EditText
     private lateinit var systemBrightnessCheck: CheckBox
@@ -133,6 +134,18 @@ class SettingsActivity : Activity() {
         column.addView(label(tr(R.string.photos_seconds)))
         photoSecondsField = field(prefs.photoSeconds.toString(), "15", InputType.TYPE_CLASS_NUMBER)
         column.addView(photoSecondsField)
+        column.addView(label(tr(R.string.photos_scaling)))
+        photoScaleGroup = RadioGroup(this)
+        for ((fit, text) in listOf(false to tr(R.string.photos_scaling_fill), true to tr(R.string.photos_scaling_fit))) {
+            val choice = RadioButton(this)
+            choice.id = View.generateViewId()
+            choice.text = text
+            choice.tag = fit
+            choice.setTextColor(Color.WHITE)
+            photoScaleGroup.addView(choice)
+            if (fit == prefs.photoFitScreen) choice.isChecked = true
+        }
+        column.addView(photoScaleGroup)
         column.addView(label(tr(R.string.settings_saver_url)))
         saverUrlField = field(prefs.screensaverUrl, tr(R.string.settings_saver_url_hint), InputType.TYPE_TEXT_VARIATION_URI)
         column.addView(saverUrlField)
@@ -487,6 +500,8 @@ class SettingsActivity : Activity() {
                 prefs.immichUrl = immichUrlField.text.toString().trim()
                 prefs.immichKey = immichKeyField.text.toString().trim()
                 prefs.immichAlbum = immichAlbumField.text.toString().trim()
+                val photoScale = photoScaleGroup.findViewById<RadioButton>(photoScaleGroup.checkedRadioButtonId)
+                prefs.photoFitScreen = (photoScale?.tag as? Boolean) ?: false
                 photoSecondsField.text.toString().toIntOrNull()?.let { prefs.photoSeconds = it }
                 zoomField.text.toString().toIntOrNull()?.let { prefs.zoom = it }
                 prefs.startOnBoot = bootCheck.isChecked
