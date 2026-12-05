@@ -123,6 +123,7 @@
     <string name="entity_ecran">Screen</string>
     <string name="entity_luminosite">Brightness</string>
     <string name="entity_appli_ouverte">Open app</string>
+    <string name="entity_reveiller_dashboard">Wake dashboard</string>
     <string name="entity_retour_tableau_de_bord">Back to the dashboard</string>
     <string name="entity_recharger">Reload the dashboard</string>
     <string name="entity_ouvrir">Open</string>

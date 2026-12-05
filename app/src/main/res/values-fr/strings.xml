@@ -122,6 +122,7 @@
     <string name="entity_ecran">Écran</string>
     <string name="entity_luminosite">Luminosité</string>
     <string name="entity_appli_ouverte">Appli ouverte</string>
+    <string name="entity_reveiller_dashboard">Réveiller le tableau de bord</string>
     <string name="entity_retour_tableau_de_bord">Revenir au tableau de bord</string>
     <string name="entity_recharger">Recharger le tableau de bord</string>
     <string name="entity_ouvrir">Ouvrir</string>

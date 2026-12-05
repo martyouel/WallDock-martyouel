@@ -58,6 +58,8 @@ class ApiService : Service(), EsphomeServer.Handler {
     private val currentApp = Entity(Entity.Kind.TEXT_SENSOR, "appli_ouverte", tr(R.string.entity_appli_ouverte)).icon("mdi:application")
     private val backToDashboard = Entity(Entity.Kind.BUTTON, "retour_tableau_de_bord", tr(R.string.entity_retour_tableau_de_bord))
         .icon("mdi:view-dashboard")
+    private val wakeDashboard = Entity(Entity.Kind.BUTTON, "reveiller_dashboard", tr(R.string.entity_reveiller_dashboard))
+        .icon("mdi:monitor-eye")
     private val reload = Entity(Entity.Kind.BUTTON, "recharger", tr(R.string.entity_recharger))
         .icon("mdi:refresh").category(Entity.CATEGORY_CONFIG)
 
@@ -283,7 +285,7 @@ class ApiService : Service(), EsphomeServer.Handler {
     private val entities = listOf(
         lastCrash,
         mediaEntity, screenCamera, jarvisState, talkToJarvis, volume, stopRinging, detectionMode, wakeScore, micLevel, audioSent,
-        battery, charging, screen, brightness, currentApp, openSelect, alertShown, backToDashboard, reload,
+        battery, charging, screen, brightness, currentApp, openSelect, alertShown, backToDashboard, wakeDashboard, reload,
         updateStatus, installUpdate,
         setListen, setOnDevice, setSensitivity, setScreensaver, setScreensaverMinutes, setReturnSeconds,
         setAutoUpdate, setHandle, setUrl,
@@ -1003,6 +1005,7 @@ class ApiService : Service(), EsphomeServer.Handler {
         main.post {
             when {
                 entity === backToDashboard -> showDashboard(home = true)
+                entity === wakeDashboard -> AppState.controller?.userPresent()
                 entity === reload -> AppState.controller?.reloadDashboard()
                 entity === installUpdate -> Updater.check(this, install = true)
                 entity === talkToJarvis -> jarvis?.talk()
